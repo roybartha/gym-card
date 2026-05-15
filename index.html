@@ -14,6 +14,7 @@
   :root {
     --bg: #FAFAF7;
     --card: #FFFFFF;
+    --card-home: #F4F1E8;
     --border: #E5E5E0;
     --text-primary: #1F2422;
     --text-secondary: #5A6B63;
@@ -21,6 +22,9 @@
     --bg-secondary: #F1EFE8;
     --accent: #0F6E56;
     --accent-light: #E1F5EE;
+    --home-accent: #8B6E2E;
+    --home-light: #F9F1DE;
+    --divider: #DAD5C5;
     --radius-md: 8px;
     --radius-lg: 12px;
   }
@@ -28,6 +32,7 @@
     :root {
       --bg: #1A1F1D;
       --card: #242A28;
+      --card-home: #2A2820;
       --border: #34403B;
       --text-primary: #F0F0EC;
       --text-secondary: #B8C3BE;
@@ -35,6 +40,9 @@
       --bg-secondary: #2D3431;
       --accent: #1D9E75;
       --accent-light: #1F3A30;
+      --home-accent: #C9A961;
+      --home-light: #2E2A1E;
+      --divider: #3D3826;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -56,114 +64,58 @@
   .info-btn:active { background: var(--bg-secondary); }
   .day-selector { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 1.25rem; }
   .day-btn {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 10px 0;
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    color: var(--text-secondary);
-    font-family: inherit;
-    position: relative;
-    transition: background 0.15s;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 10px 0; font-size: 12px; font-weight: 500; cursor: pointer;
+    color: var(--text-secondary); font-family: inherit; position: relative; transition: background 0.15s;
   }
   .day-btn:active { background: var(--bg-secondary); }
   .day-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
   .day-btn.today-marker::after {
-    content: "";
-    position: absolute;
-    bottom: 4px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--accent);
+    content: ""; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+    width: 4px; height: 4px; border-radius: 50%; background: var(--accent);
   }
   .day-btn.active.today-marker::after { background: #fff; }
-  .exercise-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 12px;
-    margin-bottom: 10px;
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-  }
-  .exercise-svg {
-    width: 80px;
-    height: 80px;
-    border-radius: var(--radius-md);
-    background: var(--bg-secondary);
-    flex-shrink: 0;
-    padding: 6px;
-  }
+  .section-divider { display: flex; align-items: center; gap: 12px; margin: 24px 0 12px; }
+  .section-divider-line { flex: 1; height: 1px; background: var(--divider); }
+  .section-divider-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }
+  .home-tag { color: var(--home-accent); }
+  .home-subtitle { font-size: 12px; color: var(--text-tertiary); margin: -8px 0 12px; font-style: italic; }
+  .exercise-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px; margin-bottom: 10px; display: flex; gap: 12px; align-items: flex-start; }
+  .exercise-card.home { background: var(--card-home); border-color: var(--divider); }
+  .exercise-svg { width: 80px; height: 80px; border-radius: var(--radius-md); background: var(--bg-secondary); flex-shrink: 0; padding: 6px; }
+  .exercise-card.home .exercise-svg { background: var(--home-light); }
   .exercise-svg svg { width: 100%; height: 100%; display: block; }
   .exercise-content { flex: 1; min-width: 0; }
   .exercise-num { font-size: 11px; color: var(--text-tertiary); font-weight: 500; }
   .exercise-name { font-size: 15px; font-weight: 600; margin: 2px 0 6px; color: var(--text-primary); line-height: 1.3; }
-  .exercise-reps {
-    display: inline-block;
-    background: var(--accent-light);
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: var(--radius-md);
-    margin-bottom: 6px;
-  }
+  .exercise-reps { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: var(--radius-md); margin-right: 6px; margin-bottom: 6px; }
+  .exercise-card.home .exercise-reps { background: var(--home-light); color: var(--home-accent); }
   .exercise-notes { font-size: 12px; color: var(--text-secondary); margin: 0; line-height: 1.5; }
+  .weight-tracker { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); display: flex; align-items: center; gap: 8px; font-size: 12px; flex-wrap: wrap; }
+  .weight-tracker-label { color: var(--text-tertiary); font-weight: 500; }
+  .weight-input { flex: 1; min-width: 100px; max-width: 160px; background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-family: inherit; font-size: 12px; color: var(--text-primary); outline: none; }
+  .weight-input:focus { border-color: var(--accent); }
+  .weight-input::placeholder { color: var(--text-tertiary); }
+  .weight-saved { font-size: 11px; color: var(--accent); opacity: 0; transition: opacity 0.2s; }
+  .weight-saved.visible { opacity: 1; }
   .rest-day { text-align: center; padding: 3rem 1rem; }
   .rest-icon { font-size: 40px; margin-bottom: 12px; }
   .rest-title { font-size: 18px; font-weight: 600; margin: 0 0 1.5rem; color: var(--text-primary); }
   .rest-quote { font-style: italic; font-size: 15px; line-height: 1.6; color: var(--text-secondary); max-width: 280px; margin: 0 auto; font-family: Georgia, serif; }
   .rest-attr { font-size: 12px; color: var(--text-tertiary); margin-top: 12px; font-style: normal; }
-  .swim-block {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 16px;
-    margin-bottom: 10px;
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-  }
-  .swim-block-svg {
-    width: 56px;
-    height: 56px;
-    background: #E6F1FB;
-    border-radius: var(--radius-md);
-    flex-shrink: 0;
-    padding: 6px;
-  }
+  .swim-block { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 10px; display: flex; gap: 12px; align-items: flex-start; }
+  .swim-block-svg { width: 56px; height: 56px; background: #E6F1FB; border-radius: var(--radius-md); flex-shrink: 0; padding: 6px; }
   .swim-block-svg svg { width: 100%; height: 100%; }
   .swim-block-content { flex: 1; }
   .swim-block-title { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--text-primary); }
   .swim-block-body { font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.6; }
-  .about-panel {
-    background: var(--bg-secondary);
-    border-radius: var(--radius-lg);
-    padding: 16px;
-    margin-bottom: 1rem;
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--text-secondary);
-  }
+  .about-panel { background: var(--bg-secondary); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 1rem; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
   .about-panel h3 { font-size: 15px; font-weight: 600; margin: 0 0 8px; color: var(--text-primary); }
   .about-panel ol { margin: 0; padding-left: 18px; }
   .about-panel li { margin-bottom: 4px; }
   .about-panel p { margin: 0 0 12px; }
   .hidden { display: none; }
-  .footer {
-    text-align: center;
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-    font-size: 11px;
-    color: var(--text-tertiary);
-  }
+  .footer { text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-tertiary); }
 </style>
 </head>
 <body>
@@ -192,276 +144,133 @@
   <div class="day-selector" id="day-selector"></div>
   <div id="day-content"></div>
 
-  <div class="footer">v1 · designed for Roy · obitt egham</div>
+  <div class="footer">v2 · designed for Roy · obitt egham</div>
 </div>
 
 <script>
+const STORAGE_KEY = 'roy_gym_weights_v2';
+function loadWeights() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) { return {}; } }
+function saveWeight(key, value) { const w = loadWeights(); w[key] = value; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(w)); } catch(e) {} }
+const WEIGHTS = loadWeights();
+
 const SVG = {
-  chestPress: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="15" y="55" width="35" height="22" rx="3" fill="#D3D1C7" stroke="#888780"/>
-    <line x1="22" y1="77" x2="22" y2="90"/><line x1="43" y1="77" x2="43" y2="90"/>
-    <circle cx="33" cy="40" r="6" fill="#FAEEDA"/>
-    <line x1="33" y1="46" x2="33" y2="60"/>
-    <line x1="33" y1="50" x2="55" y2="42"/><line x1="33" y1="52" x2="55" y2="48"/>
-    <line x1="55" y1="42" x2="75" y2="42"/><line x1="55" y1="48" x2="75" y2="48"/>
-    <rect x="73" y="38" width="6" height="14" fill="#888780" stroke="#444441"/>
-  </svg>`,
-  shoulderPress: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="35" y="55" width="30" height="25" rx="3" fill="#D3D1C7" stroke="#888780"/>
-    <line x1="40" y1="80" x2="40" y2="92"/><line x1="60" y1="80" x2="60" y2="92"/>
-    <circle cx="50" cy="40" r="6" fill="#FBEAF0"/>
-    <line x1="50" y1="46" x2="50" y2="58"/>
-    <line x1="50" y1="48" x2="35" y2="32"/><line x1="50" y1="48" x2="65" y2="32"/>
-    <line x1="32" y1="32" x2="38" y2="32" stroke-width="3" stroke="#888780"/>
-    <line x1="62" y1="32" x2="68" y2="32" stroke-width="3" stroke="#888780"/>
-    <line x1="35" y1="32" x2="35" y2="20"/><line x1="65" y1="32" x2="65" y2="20"/>
-    <line x1="32" y1="20" x2="68" y2="20" stroke="#888780"/>
-  </svg>`,
-  latPulldown: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="25" y1="10" x2="75" y2="10" stroke="#444441" stroke-width="3"/>
-    <line x1="50" y1="10" x2="50" y2="28" stroke="#888780"/>
-    <line x1="35" y1="28" x2="65" y2="28" stroke-width="3" stroke="#444441"/>
-    <circle cx="50" cy="48" r="6" fill="#EEEDFE"/>
-    <line x1="50" y1="54" x2="50" y2="72"/>
-    <line x1="50" y1="56" x2="38" y2="32"/><line x1="50" y1="56" x2="62" y2="32"/>
-    <rect x="38" y="72" width="24" height="14" rx="2" fill="#D3D1C7" stroke="#888780"/>
-    <line x1="42" y1="86" x2="42" y2="92"/><line x1="58" y1="86" x2="58" y2="92"/>
-  </svg>`,
-  pecDeck: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="35" y="55" width="30" height="25" rx="3" fill="#D3D1C7" stroke="#888780"/>
-    <line x1="40" y1="80" x2="40" y2="92"/><line x1="60" y1="80" x2="60" y2="92"/>
-    <circle cx="50" cy="40" r="6" fill="#FAECE7"/>
-    <line x1="50" y1="46" x2="50" y2="58"/>
-    <path d="M 50 50 Q 30 50 25 35" stroke-width="2.5"/>
-    <path d="M 50 50 Q 70 50 75 35" stroke-width="2.5"/>
-    <rect x="20" y="32" width="6" height="6" fill="#888780"/>
-    <rect x="74" y="32" width="6" height="6" fill="#888780"/>
-  </svg>`,
-  cableTricep: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="20" y1="10" x2="20" y2="90" stroke="#444441" stroke-width="3"/>
-    <line x1="20" y1="15" x2="50" y2="40" stroke="#888780"/>
-    <circle cx="55" cy="48" r="6" fill="#F1EFE8"/>
-    <line x1="55" y1="54" x2="55" y2="72"/>
-    <line x1="50" y1="54" x2="48" y2="44"/>
-    <line x1="48" y1="44" x2="50" y2="40"/>
-    <line x1="60" y1="54" x2="62" y2="44"/>
-    <line x1="62" y1="44" x2="50" y2="40"/>
-    <line x1="55" y1="72" x2="48" y2="92"/><line x1="55" y1="72" x2="62" y2="92"/>
-  </svg>`,
-  legPress: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="10" y="65" width="40" height="18" rx="3" fill="#D3D1C7" stroke="#888780"/>
-    <circle cx="22" cy="60" r="5" fill="#FAEEDA"/>
-    <line x1="27" y1="62" x2="50" y2="58"/>
-    <path d="M 50 58 L 65 50 L 80 35" stroke-width="2.5"/>
-    <rect x="78" y="20" width="14" height="20" rx="2" fill="#888780" stroke="#444441"/>
-    <line x1="20" y1="55" x2="35" y2="50" stroke-width="2.5"/>
-    <line x1="35" y1="50" x2="40" y2="40" stroke-width="2.5"/>
-  </svg>`,
-  legExt: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="20" y="55" width="30" height="22" rx="3" fill="#D3D1C7" stroke="#888780"/>
-    <line x1="25" y1="77" x2="25" y2="92"/>
-    <circle cx="35" cy="40" r="6" fill="#FAEEDA"/>
-    <line x1="35" y1="46" x2="35" y2="60"/>
-    <line x1="35" y1="60" x2="55" y2="58"/>
-    <line x1="55" y1="58" x2="80" y2="50"/>
-    <rect x="76" y="46" width="8" height="12" fill="#888780"/>
-    <line x1="35" y1="50" x2="48" y2="42"/><line x1="35" y1="52" x2="48" y2="46"/>
-  </svg>`,
-  legCurl: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="20" y="40" width="30" height="22" rx="3" fill="#D3D1C7" stroke="#888780"/>
-    <line x1="25" y1="62" x2="25" y2="92"/>
-    <circle cx="35" cy="30" r="6" fill="#E1F5EE"/>
-    <line x1="35" y1="36" x2="35" y2="46"/>
-    <line x1="35" y1="46" x2="55" y2="48"/>
-    <line x1="55" y1="48" x2="75" y2="65"/>
-    <rect x="73" y="60" width="8" height="12" fill="#888780"/>
-    <line x1="35" y1="40" x2="48" y2="35"/><line x1="35" y1="42" x2="48" y2="38"/>
-  </svg>`,
-  hipAbduction: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="35" y="50" width="30" height="22" rx="3" fill="#D3D1C7" stroke="#888780"/>
-    <circle cx="50" cy="35" r="6" fill="#E1F5EE"/>
-    <line x1="50" y1="41" x2="50" y2="55"/>
-    <line x1="50" y1="55" x2="35" y2="78"/>
-    <line x1="50" y1="55" x2="65" y2="78"/>
-    <rect x="22" y="76" width="14" height="6" fill="#888780"/>
-    <rect x="64" y="76" width="14" height="6" fill="#888780"/>
-    <polyline points="14,75 12,79 14,83" stroke-width="1.5"/>
-    <polyline points="86,75 88,79 86,83" stroke-width="1.5"/>
-  </svg>`,
-  hipAdduction: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="35" y="50" width="30" height="22" rx="3" fill="#D3D1C7" stroke="#888780"/>
-    <circle cx="50" cy="35" r="6" fill="#FAEEDA"/>
-    <line x1="50" y1="41" x2="50" y2="55"/>
-    <line x1="50" y1="55" x2="42" y2="78"/>
-    <line x1="50" y1="55" x2="58" y2="78"/>
-    <rect x="32" y="76" width="14" height="6" fill="#888780"/>
-    <rect x="54" y="76" width="14" height="6" fill="#888780"/>
-    <polyline points="28,76 30,80 28,84" stroke-width="1.5"/>
-    <polyline points="72,76 70,80 72,84" stroke-width="1.5"/>
-  </svg>`,
-  seatedRow: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="20" y="60" width="40" height="10" rx="2" fill="#D3D1C7" stroke="#888780"/>
-    <circle cx="35" cy="48" r="6" fill="#EEEDFE"/>
-    <line x1="35" y1="54" x2="35" y2="60"/>
-    <line x1="35" y1="60" x2="55" y2="65"/>
-    <line x1="35" y1="60" x2="50" y2="70"/>
-    <rect x="55" y="62" width="8" height="6" fill="#888780"/>
-    <line x1="63" y1="65" x2="80" y2="65" stroke="#888780" stroke-dasharray="2,2"/>
-    <rect x="80" y="55" width="8" height="20" fill="#888780" stroke="#444441"/>
-  </svg>`,
-  assistedPullup: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="20" y1="10" x2="80" y2="10" stroke="#444441" stroke-width="3"/>
-    <line x1="20" y1="10" x2="20" y2="90" stroke="#444441" stroke-width="3"/>
-    <line x1="80" y1="10" x2="80" y2="90" stroke="#444441" stroke-width="3"/>
-    <line x1="35" y1="15" x2="65" y2="15" stroke-width="3" stroke="#444441"/>
-    <circle cx="50" cy="38" r="6" fill="#EEEDFE"/>
-    <line x1="50" y1="32" x2="40" y2="18"/><line x1="50" y1="32" x2="60" y2="18"/>
-    <line x1="50" y1="44" x2="50" y2="62"/>
-    <rect x="38" y="62" width="24" height="8" rx="2" fill="#888780"/>
-    <line x1="50" y1="70" x2="50" y2="80"/>
-  </svg>`,
-  reverseFly: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="35" y="55" width="30" height="25" rx="3" fill="#D3D1C7" stroke="#888780"/>
-    <line x1="40" y1="80" x2="40" y2="92"/><line x1="60" y1="80" x2="60" y2="92"/>
-    <circle cx="50" cy="40" r="6" fill="#FBEAF0"/>
-    <line x1="50" y1="46" x2="50" y2="58"/>
-    <path d="M 50 48 Q 35 42 25 50" stroke-width="2.5"/>
-    <path d="M 50 48 Q 65 42 75 50" stroke-width="2.5"/>
-    <rect x="20" y="48" width="6" height="6" fill="#888780"/>
-    <rect x="74" y="48" width="6" height="6" fill="#888780"/>
-  </svg>`,
-  bicepCurl: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="20" y1="10" x2="20" y2="90" stroke="#444441" stroke-width="3"/>
-    <line x1="20" y1="80" x2="40" y2="60" stroke="#888780"/>
-    <circle cx="55" cy="40" r="6" fill="#F1EFE8"/>
-    <line x1="55" y1="46" x2="55" y2="72"/>
-    <line x1="50" y1="50" x2="42" y2="62"/>
-    <line x1="42" y1="62" x2="40" y2="60"/>
-    <line x1="60" y1="50" x2="68" y2="62"/>
-    <line x1="68" y1="62" x2="40" y2="60"/>
-    <line x1="55" y1="72" x2="48" y2="92"/><line x1="55" y1="72" x2="62" y2="92"/>
-  </svg>`,
-  hipThrust: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="15" y="50" width="20" height="30" rx="2" fill="#D3D1C7" stroke="#888780"/>
-    <circle cx="35" cy="48" r="5" fill="#E1F5EE"/>
-    <line x1="40" y1="48" x2="60" y2="48"/>
-    <rect x="58" y="38" width="20" height="8" rx="2" fill="#888780"/>
-    <line x1="60" y1="48" x2="80" y2="65"/>
-    <rect x="78" y="62" width="10" height="20" fill="#888780" stroke="#444441"/>
-    <line x1="40" y1="42" x2="55" y2="38"/>
-  </svg>`,
-  glutekick: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="80" y1="10" x2="80" y2="90" stroke="#444441" stroke-width="3"/>
-    <line x1="80" y1="80" x2="65" y2="65" stroke="#888780"/>
-    <circle cx="40" cy="35" r="6" fill="#E1F5EE"/>
-    <line x1="40" y1="41" x2="38" y2="60"/>
-    <line x1="38" y1="60" x2="55" y2="62"/>
-    <line x1="55" y1="62" x2="65" y2="65"/>
-    <line x1="38" y1="60" x2="20" y2="78"/>
-    <line x1="35" y1="40" x2="22" y2="32"/>
-    <line x1="45" y1="40" x2="50" y2="55"/>
-  </svg>`,
-  stairClimber: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="20,80 35,80 35,68 50,68 50,56 65,56 65,44 80,44 80,32" fill="#D3D1C7"/>
-    <line x1="80" y1="32" x2="85" y2="32" stroke="#444441" stroke-width="3"/>
-    <line x1="85" y1="20" x2="85" y2="60" stroke="#444441" stroke-width="2"/>
-    <circle cx="55" cy="32" r="5" fill="#E6F1FB"/>
-    <line x1="55" y1="37" x2="55" y2="50"/>
-    <line x1="55" y1="50" x2="50" y2="68"/>
-    <line x1="55" y1="50" x2="65" y2="56"/>
-    <line x1="55" y1="42" x2="48" y2="35"/>
-    <line x1="55" y1="42" x2="62" y2="38"/>
-  </svg>`,
-  bike: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="35" cy="78" r="10" fill="#D3D1C7" stroke="#444441"/>
-    <line x1="35" y1="78" x2="50" y2="55" stroke="#888780" stroke-width="3"/>
-    <line x1="50" y1="55" x2="50" y2="35" stroke="#888780" stroke-width="3"/>
-    <line x1="40" y1="35" x2="60" y2="35" stroke="#444441" stroke-width="3"/>
-    <circle cx="50" cy="50" r="3" fill="#888780"/>
-    <line x1="50" y1="50" x2="42" y2="58" stroke-width="2"/>
-    <line x1="50" y1="50" x2="58" y2="42" stroke-width="2"/>
-    <circle cx="68" cy="22" r="6" fill="#E6F1FB"/>
-    <line x1="68" y1="28" x2="60" y2="50"/>
-    <line x1="65" y1="32" x2="48" y2="38"/>
-    <line x1="71" y1="32" x2="62" y2="40"/>
-  </svg>`,
-  elliptical: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="50" cy="78" rx="25" ry="6" fill="#D3D1C7" stroke="#444441"/>
-    <line x1="35" y1="20" x2="35" y2="80" stroke="#888780" stroke-width="2"/>
-    <line x1="65" y1="20" x2="65" y2="80" stroke="#888780" stroke-width="2"/>
-    <circle cx="50" cy="38" r="6" fill="#E6F1FB"/>
-    <line x1="50" y1="44" x2="50" y2="62"/>
-    <line x1="50" y1="62" x2="40" y2="78"/>
-    <line x1="50" y1="62" x2="60" y2="78"/>
-    <line x1="46" y1="42" x2="35" y2="38"/>
-    <line x1="54" y1="42" x2="65" y2="38"/>
-  </svg>`,
-  treadmill: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polygon points="15,82 80,72 82,80 17,90" fill="#D3D1C7" stroke="#444441"/>
-    <line x1="80" y1="72" x2="80" y2="35" stroke="#888780" stroke-width="3"/>
-    <rect x="68" y="20" width="22" height="14" rx="2" fill="#888780" stroke="#444441"/>
-    <circle cx="48" cy="48" r="6" fill="#E6F1FB"/>
-    <line x1="48" y1="54" x2="50" y2="70"/>
-    <line x1="50" y1="70" x2="42" y2="82"/>
-    <line x1="50" y1="70" x2="58" y2="78"/>
-    <line x1="48" y1="54" x2="58" y2="50"/>
-    <line x1="58" y1="50" x2="65" y2="38"/>
-    <line x1="48" y1="54" x2="40" y2="56"/>
-  </svg>`,
-  swim: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#0C447C" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M 5 75 Q 20 65, 35 75 T 65 75 T 95 75" stroke-width="2"/>
-    <path d="M 5 85 Q 20 75, 35 85 T 65 85 T 95 85" stroke-width="2"/>
-    <ellipse cx="50" cy="50" rx="8" ry="5" fill="#B5D4F4"/>
-    <line x1="42" y1="50" x2="25" y2="42"/>
-    <line x1="58" y1="50" x2="75" y2="42"/>
-    <line x1="50" y1="55" x2="55" y2="65"/>
-    <line x1="55" y1="65" x2="80" y2="60"/>
-  </svg>`
+  chestPress: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="55" width="35" height="22" rx="3" fill="#D3D1C7" stroke="#888780"/><line x1="22" y1="77" x2="22" y2="90"/><line x1="43" y1="77" x2="43" y2="90"/><circle cx="33" cy="40" r="6" fill="#FAEEDA"/><line x1="33" y1="46" x2="33" y2="60"/><line x1="33" y1="50" x2="55" y2="42"/><line x1="33" y1="52" x2="55" y2="48"/><line x1="55" y1="42" x2="75" y2="42"/><line x1="55" y1="48" x2="75" y2="48"/><rect x="73" y="38" width="6" height="14" fill="#888780" stroke="#444441"/></svg>`,
+  shoulderPress: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="35" y="55" width="30" height="25" rx="3" fill="#D3D1C7" stroke="#888780"/><line x1="40" y1="80" x2="40" y2="92"/><line x1="60" y1="80" x2="60" y2="92"/><circle cx="50" cy="40" r="6" fill="#FBEAF0"/><line x1="50" y1="46" x2="50" y2="58"/><line x1="50" y1="48" x2="35" y2="32"/><line x1="50" y1="48" x2="65" y2="32"/><line x1="32" y1="32" x2="38" y2="32" stroke-width="3" stroke="#888780"/><line x1="62" y1="32" x2="68" y2="32" stroke-width="3" stroke="#888780"/><line x1="35" y1="32" x2="35" y2="20"/><line x1="65" y1="32" x2="65" y2="20"/><line x1="32" y1="20" x2="68" y2="20" stroke="#888780"/></svg>`,
+  latPulldown: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="25" y1="10" x2="75" y2="10" stroke="#444441" stroke-width="3"/><line x1="50" y1="10" x2="50" y2="28" stroke="#888780"/><line x1="35" y1="28" x2="65" y2="28" stroke-width="3" stroke="#444441"/><circle cx="50" cy="48" r="6" fill="#EEEDFE"/><line x1="50" y1="54" x2="50" y2="72"/><line x1="50" y1="56" x2="38" y2="32"/><line x1="50" y1="56" x2="62" y2="32"/><rect x="38" y="72" width="24" height="14" rx="2" fill="#D3D1C7" stroke="#888780"/><line x1="42" y1="86" x2="42" y2="92"/><line x1="58" y1="86" x2="58" y2="92"/></svg>`,
+  pecDeck: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="35" y="55" width="30" height="25" rx="3" fill="#D3D1C7" stroke="#888780"/><line x1="40" y1="80" x2="40" y2="92"/><line x1="60" y1="80" x2="60" y2="92"/><circle cx="50" cy="40" r="6" fill="#FAECE7"/><line x1="50" y1="46" x2="50" y2="58"/><path d="M 50 50 Q 30 50 25 35" stroke-width="2.5"/><path d="M 50 50 Q 70 50 75 35" stroke-width="2.5"/><rect x="20" y="32" width="6" height="6" fill="#888780"/><rect x="74" y="32" width="6" height="6" fill="#888780"/></svg>`,
+  cableTricep: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="20" y1="10" x2="20" y2="90" stroke="#444441" stroke-width="3"/><line x1="20" y1="15" x2="50" y2="40" stroke="#888780"/><circle cx="55" cy="48" r="6" fill="#F1EFE8"/><line x1="55" y1="54" x2="55" y2="72"/><line x1="50" y1="54" x2="48" y2="44"/><line x1="48" y1="44" x2="50" y2="40"/><line x1="60" y1="54" x2="62" y2="44"/><line x1="62" y1="44" x2="50" y2="40"/><line x1="55" y1="72" x2="48" y2="92"/><line x1="55" y1="72" x2="62" y2="92"/></svg>`,
+  legPress: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="65" width="40" height="18" rx="3" fill="#D3D1C7" stroke="#888780"/><circle cx="22" cy="60" r="5" fill="#FAEEDA"/><line x1="27" y1="62" x2="50" y2="58"/><path d="M 50 58 L 65 50 L 80 35" stroke-width="2.5"/><rect x="78" y="20" width="14" height="20" rx="2" fill="#888780" stroke="#444441"/><line x1="20" y1="55" x2="35" y2="50" stroke-width="2.5"/><line x1="35" y1="50" x2="40" y2="40" stroke-width="2.5"/></svg>`,
+  legExt: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="55" width="30" height="22" rx="3" fill="#D3D1C7" stroke="#888780"/><line x1="25" y1="77" x2="25" y2="92"/><circle cx="35" cy="40" r="6" fill="#FAEEDA"/><line x1="35" y1="46" x2="35" y2="60"/><line x1="35" y1="60" x2="55" y2="58"/><line x1="55" y1="58" x2="80" y2="50"/><rect x="76" y="46" width="8" height="12" fill="#888780"/><line x1="35" y1="50" x2="48" y2="42"/><line x1="35" y1="52" x2="48" y2="46"/></svg>`,
+  legCurl: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="40" width="30" height="22" rx="3" fill="#D3D1C7" stroke="#888780"/><line x1="25" y1="62" x2="25" y2="92"/><circle cx="35" cy="30" r="6" fill="#E1F5EE"/><line x1="35" y1="36" x2="35" y2="46"/><line x1="35" y1="46" x2="55" y2="48"/><line x1="55" y1="48" x2="75" y2="65"/><rect x="73" y="60" width="8" height="12" fill="#888780"/><line x1="35" y1="40" x2="48" y2="35"/><line x1="35" y1="42" x2="48" y2="38"/></svg>`,
+  hipAbduction: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="35" y="50" width="30" height="22" rx="3" fill="#D3D1C7" stroke="#888780"/><circle cx="50" cy="35" r="6" fill="#E1F5EE"/><line x1="50" y1="41" x2="50" y2="55"/><line x1="50" y1="55" x2="35" y2="78"/><line x1="50" y1="55" x2="65" y2="78"/><rect x="22" y="76" width="14" height="6" fill="#888780"/><rect x="64" y="76" width="14" height="6" fill="#888780"/><polyline points="14,75 12,79 14,83" stroke-width="1.5"/><polyline points="86,75 88,79 86,83" stroke-width="1.5"/></svg>`,
+  hipAdduction: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="35" y="50" width="30" height="22" rx="3" fill="#D3D1C7" stroke="#888780"/><circle cx="50" cy="35" r="6" fill="#FAEEDA"/><line x1="50" y1="41" x2="50" y2="55"/><line x1="50" y1="55" x2="42" y2="78"/><line x1="50" y1="55" x2="58" y2="78"/><rect x="32" y="76" width="14" height="6" fill="#888780"/><rect x="54" y="76" width="14" height="6" fill="#888780"/><polyline points="28,76 30,80 28,84" stroke-width="1.5"/><polyline points="72,76 70,80 72,84" stroke-width="1.5"/></svg>`,
+  seatedRow: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="60" width="40" height="10" rx="2" fill="#D3D1C7" stroke="#888780"/><circle cx="35" cy="48" r="6" fill="#EEEDFE"/><line x1="35" y1="54" x2="35" y2="60"/><line x1="35" y1="60" x2="55" y2="65"/><line x1="35" y1="60" x2="50" y2="70"/><rect x="55" y="62" width="8" height="6" fill="#888780"/><line x1="63" y1="65" x2="80" y2="65" stroke="#888780" stroke-dasharray="2,2"/><rect x="80" y="55" width="8" height="20" fill="#888780" stroke="#444441"/></svg>`,
+  assistedPullup: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="20" y1="10" x2="80" y2="10" stroke="#444441" stroke-width="3"/><line x1="20" y1="10" x2="20" y2="90" stroke="#444441" stroke-width="3"/><line x1="80" y1="10" x2="80" y2="90" stroke="#444441" stroke-width="3"/><line x1="35" y1="15" x2="65" y2="15" stroke-width="3" stroke="#444441"/><circle cx="50" cy="38" r="6" fill="#EEEDFE"/><line x1="50" y1="32" x2="40" y2="18"/><line x1="50" y1="32" x2="60" y2="18"/><line x1="50" y1="44" x2="50" y2="62"/><rect x="38" y="62" width="24" height="8" rx="2" fill="#888780"/><line x1="50" y1="70" x2="50" y2="80"/></svg>`,
+  reverseFly: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="35" y="55" width="30" height="25" rx="3" fill="#D3D1C7" stroke="#888780"/><line x1="40" y1="80" x2="40" y2="92"/><line x1="60" y1="80" x2="60" y2="92"/><circle cx="50" cy="40" r="6" fill="#FBEAF0"/><line x1="50" y1="46" x2="50" y2="58"/><path d="M 50 48 Q 35 42 25 50" stroke-width="2.5"/><path d="M 50 48 Q 65 42 75 50" stroke-width="2.5"/><rect x="20" y="48" width="6" height="6" fill="#888780"/><rect x="74" y="48" width="6" height="6" fill="#888780"/></svg>`,
+  bicepCurl: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="20" y1="10" x2="20" y2="90" stroke="#444441" stroke-width="3"/><line x1="20" y1="80" x2="40" y2="60" stroke="#888780"/><circle cx="55" cy="40" r="6" fill="#F1EFE8"/><line x1="55" y1="46" x2="55" y2="72"/><line x1="50" y1="50" x2="42" y2="62"/><line x1="42" y1="62" x2="40" y2="60"/><line x1="60" y1="50" x2="68" y2="62"/><line x1="68" y1="62" x2="40" y2="60"/><line x1="55" y1="72" x2="48" y2="92"/><line x1="55" y1="72" x2="62" y2="92"/></svg>`,
+  hipThrust: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="50" width="20" height="30" rx="2" fill="#D3D1C7" stroke="#888780"/><circle cx="35" cy="48" r="5" fill="#E1F5EE"/><line x1="40" y1="48" x2="60" y2="48"/><rect x="58" y="38" width="20" height="8" rx="2" fill="#888780"/><line x1="60" y1="48" x2="80" y2="65"/><rect x="78" y="62" width="10" height="20" fill="#888780" stroke="#444441"/><line x1="40" y1="42" x2="55" y2="38"/></svg>`,
+  smithLunge: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="20" y1="8" x2="20" y2="92" stroke="#444441" stroke-width="3"/><line x1="80" y1="8" x2="80" y2="92" stroke="#444441" stroke-width="3"/><line x1="25" y1="40" x2="75" y2="40" stroke="#444441" stroke-width="3"/><rect x="15" y="35" width="14" height="10" fill="#888780"/><rect x="71" y="35" width="14" height="10" fill="#888780"/><circle cx="50" cy="55" r="6" fill="#E1F5EE"/><line x1="50" y1="49" x2="50" y2="40"/><line x1="50" y1="61" x2="50" y2="72"/><line x1="50" y1="72" x2="36" y2="86"/><line x1="36" y1="86" x2="36" y2="92"/><line x1="50" y1="72" x2="64" y2="80"/><line x1="64" y1="80" x2="68" y2="92"/></svg>`,
+  stairClimber: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,80 35,80 35,68 50,68 50,56 65,56 65,44 80,44 80,32" fill="#D3D1C7"/><line x1="80" y1="32" x2="85" y2="32" stroke="#444441" stroke-width="3"/><line x1="85" y1="20" x2="85" y2="60" stroke="#444441" stroke-width="2"/><circle cx="55" cy="32" r="5" fill="#E6F1FB"/><line x1="55" y1="37" x2="55" y2="50"/><line x1="55" y1="50" x2="50" y2="68"/><line x1="55" y1="50" x2="65" y2="56"/><line x1="55" y1="42" x2="48" y2="35"/><line x1="55" y1="42" x2="62" y2="38"/></svg>`,
+  bike: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="35" cy="78" r="10" fill="#D3D1C7" stroke="#444441"/><line x1="35" y1="78" x2="50" y2="55" stroke="#888780" stroke-width="3"/><line x1="50" y1="55" x2="50" y2="35" stroke="#888780" stroke-width="3"/><line x1="40" y1="35" x2="60" y2="35" stroke="#444441" stroke-width="3"/><circle cx="50" cy="50" r="3" fill="#888780"/><line x1="50" y1="50" x2="42" y2="58" stroke-width="2"/><line x1="50" y1="50" x2="58" y2="42" stroke-width="2"/><circle cx="68" cy="22" r="6" fill="#E6F1FB"/><line x1="68" y1="28" x2="60" y2="50"/><line x1="65" y1="32" x2="48" y2="38"/><line x1="71" y1="32" x2="62" y2="40"/></svg>`,
+  elliptical: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="78" rx="25" ry="6" fill="#D3D1C7" stroke="#444441"/><line x1="35" y1="20" x2="35" y2="80" stroke="#888780" stroke-width="2"/><line x1="65" y1="20" x2="65" y2="80" stroke="#888780" stroke-width="2"/><circle cx="50" cy="38" r="6" fill="#E6F1FB"/><line x1="50" y1="44" x2="50" y2="62"/><line x1="50" y1="62" x2="40" y2="78"/><line x1="50" y1="62" x2="60" y2="78"/><line x1="46" y1="42" x2="35" y2="38"/><line x1="54" y1="42" x2="65" y2="38"/></svg>`,
+  treadmill: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#3B4A42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="15,82 80,72 82,80 17,90" fill="#D3D1C7" stroke="#444441"/><line x1="80" y1="72" x2="80" y2="35" stroke="#888780" stroke-width="3"/><rect x="68" y="20" width="22" height="14" rx="2" fill="#888780" stroke="#444441"/><circle cx="48" cy="48" r="6" fill="#E6F1FB"/><line x1="48" y1="54" x2="50" y2="70"/><line x1="50" y1="70" x2="42" y2="82"/><line x1="50" y1="70" x2="58" y2="78"/><line x1="48" y1="54" x2="58" y2="50"/><line x1="58" y1="50" x2="65" y2="38"/><line x1="48" y1="54" x2="40" y2="56"/></svg>`,
+  swim: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#0C447C" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 5 75 Q 20 65, 35 75 T 65 75 T 95 75" stroke-width="2"/><path d="M 5 85 Q 20 75, 35 85 T 65 85 T 95 85" stroke-width="2"/><ellipse cx="50" cy="50" rx="8" ry="5" fill="#B5D4F4"/><line x1="42" y1="50" x2="25" y2="42"/><line x1="58" y1="50" x2="75" y2="42"/><line x1="50" y1="55" x2="55" y2="65"/><line x1="55" y1="65" x2="80" y2="60"/></svg>`,
+  rearDelt: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#5A4A20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="32" r="6" fill="#F9F1DE"/><line x1="50" y1="38" x2="50" y2="65"/><line x1="50" y1="42" x2="25" y2="52"/><line x1="50" y1="42" x2="75" y2="52"/><rect x="18" y="48" width="14" height="8" rx="2" fill="#8B6E2E"/><rect x="68" y="48" width="14" height="8" rx="2" fill="#8B6E2E"/><line x1="50" y1="65" x2="42" y2="90"/><line x1="50" y1="65" x2="58" y2="90"/></svg>`,
+  plank: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#5A4A20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="78" x2="95" y2="78" stroke="#8B6E2E" stroke-width="1.5" stroke-dasharray="3,2"/><line x1="20" y1="62" x2="80" y2="62" stroke-width="3"/><circle cx="80" cy="58" r="5" fill="#F9F1DE"/><line x1="20" y1="62" x2="22" y2="78"/><line x1="22" y1="78" x2="32" y2="78"/><line x1="55" y1="62" x2="50" y2="78"/><line x1="50" y1="78" x2="62" y2="78"/></svg>`,
+  deadbug: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#5A4A20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="75" x2="95" y2="75" stroke="#8B6E2E" stroke-width="1.5" stroke-dasharray="3,2"/><ellipse cx="50" cy="68" rx="22" ry="5" fill="#F9F1DE"/><circle cx="28" cy="65" r="5" fill="#F9F1DE"/><line x1="50" y1="64" x2="35" y2="35"/><line x1="50" y1="64" x2="65" y2="35"/><line x1="50" y1="72" x2="35" y2="45"/><line x1="50" y1="72" x2="65" y2="45"/></svg>`,
+  legRaise: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#5A4A20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="78" x2="95" y2="78" stroke="#8B6E2E" stroke-width="1.5" stroke-dasharray="3,2"/><line x1="15" y1="68" x2="50" y2="68" stroke-width="3"/><circle cx="20" cy="62" r="5" fill="#F9F1DE"/><line x1="50" y1="68" x2="70" y2="35"/><line x1="50" y1="68" x2="80" y2="40"/></svg>`,
+  hammerCurl: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#5A4A20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="28" r="6" fill="#F9F1DE"/><line x1="50" y1="34" x2="50" y2="70"/><line x1="50" y1="42" x2="38" y2="55"/><line x1="38" y1="55" x2="32" y2="40"/><line x1="50" y1="42" x2="62" y2="55"/><line x1="62" y1="55" x2="68" y2="40"/><rect x="26" y="35" width="12" height="10" rx="2" fill="#8B6E2E"/><rect x="62" y="35" width="12" height="10" rx="2" fill="#8B6E2E"/><line x1="50" y1="70" x2="42" y2="92"/><line x1="50" y1="70" x2="58" y2="92"/></svg>`,
+  overheadTricep: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#5A4A20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="40" r="6" fill="#F9F1DE"/><line x1="50" y1="46" x2="50" y2="75"/><line x1="50" y1="48" x2="45" y2="30"/><line x1="45" y1="30" x2="50" y2="18"/><line x1="50" y1="48" x2="55" y2="30"/><line x1="55" y1="30" x2="50" y2="18"/><rect x="42" y="10" width="16" height="10" rx="2" fill="#8B6E2E"/><line x1="50" y1="75" x2="42" y2="92"/><line x1="50" y1="75" x2="58" y2="92"/></svg>`,
+  stretch: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#5A4A20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="85" x2="95" y2="85" stroke="#8B6E2E" stroke-width="1.5" stroke-dasharray="3,2"/><circle cx="35" cy="40" r="5" fill="#F9F1DE"/><line x1="35" y1="45" x2="40" y2="70"/><line x1="35" y1="48" x2="20" y2="35"/><line x1="35" y1="48" x2="50" y2="30"/><line x1="40" y1="70" x2="20" y2="85"/><line x1="40" y1="70" x2="75" y2="85"/></svg>`,
+  walk: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#5A4A20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="20" r="6" fill="#F9F1DE"/><line x1="50" y1="26" x2="50" y2="55"/><line x1="50" y1="32" x2="35" y2="48"/><line x1="50" y1="32" x2="60" y2="40"/><line x1="50" y1="55" x2="40" y2="80"/><line x1="40" y1="80" x2="32" y2="92"/><line x1="50" y1="55" x2="65" y2="78"/><line x1="65" y1="78" x2="72" y2="92"/></svg>`,
+  hollowHold: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke="#5A4A20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="80" x2="95" y2="80" stroke="#8B6E2E" stroke-width="1.5" stroke-dasharray="3,2"/><path d="M 20 65 Q 50 50 80 65" stroke-width="3" fill="#F9F1DE"/><circle cx="22" cy="58" r="5" fill="#F9F1DE"/><line x1="22" y1="55" x2="10" y2="40"/><line x1="80" y1="65" x2="92" y2="48"/></svg>`
 };
 
 const DAYS = [
   { label: "Mon", session: "Upper A — Push focus", type: "workout",
     exercises: [
-      { num: 1, name: "Chest Press", reps: "4 × 8-10", notes: "Sit so handles align with mid-chest. Don't lock elbows at top.", svg: SVG.chestPress },
-      { num: 2, name: "Shoulder Press", reps: "3 × 10-12", notes: "Seat height: handles at shoulder level when arms bent. Press straight up.", svg: SVG.shoulderPress },
-      { num: 3, name: "Lat Pulldown", reps: "3 × 10-12", notes: "Pull bar to upper chest, not behind neck. Lean back ~10°.", svg: SVG.latPulldown },
-      { num: 4, name: "Pec Deck (Chest Fly)", reps: "3 × 12", notes: "Arms slightly bent, squeeze at the middle. Light weight, slow tempo.", svg: SVG.pecDeck },
-      { num: 5, name: "Cable Tricep Pushdown", reps: "3 × 12-15", notes: "Rope or straight bar, high pulley. Elbows pinned to sides.", svg: SVG.cableTricep }
+      { id: "mon_chest", num: 1, name: "Chest Press", reps: "4 × 8-10", notes: "Sit so handles align with mid-chest. Keep shoulder blades pinned back.", svg: SVG.chestPress },
+      { id: "mon_shoulder", num: 2, name: "Shoulder Press", reps: "3 × 10-12", notes: "Press straight up, don't lock elbows. Ribs tucked, no arching the lower back.", svg: SVG.shoulderPress },
+      { id: "mon_lat", num: 3, name: "Lat Pulldown", reps: "3 × 10-12", notes: "Pull bar to upper chest, not behind neck. Drive elbows down toward your hips.", svg: SVG.latPulldown },
+      { id: "mon_pec", num: 4, name: "Pec Deck (Chest Fly)", reps: "3 × 12", notes: "Slight bend in elbows throughout. Squeeze chest at the middle for 1 second.", svg: SVG.pecDeck },
+      { id: "mon_tricep", num: 5, name: "Cable Tricep Pushdown", reps: "3 × 12-15", notes: "Elbows pinned to your sides — don't let them flare out. Full extension at bottom.", svg: SVG.cableTricep }
     ],
-    cardio: { name: "Stair climber", reps: "10 min", notes: "Moderate effort.", svg: SVG.stairClimber }
+    cardio: { id: "mon_cardio", name: "Stair climber", reps: "10 min", notes: "Moderate effort — talk in short sentences, not full conversation.", svg: SVG.stairClimber },
+    home: {
+      subtitle: "Push day worked the front of the upper body — balance it out.",
+      exercises: [
+        { id: "mon_home1", name: "Rear delt fly (5kg DBs)", reps: "3 × 15", notes: "Bend at hips, slight knee bend. Pull DBs out and back, squeezing shoulder blades.", svg: SVG.rearDelt },
+        { id: "mon_home2", name: "Plank hold", reps: "3 × 45 sec", notes: "Straight line head-to-heels. Glutes squeezed. Breathe — don't hold breath.", svg: SVG.plank }
+      ]
+    }
   },
   { label: "Tue", session: "Lower A — Quad focus", type: "workout",
     exercises: [
-      { num: 1, name: "Leg Press", reps: "4 × 8-10", notes: "Feet shoulder-width, mid-foot on platform. Don't lock knees. Full range.", svg: SVG.legPress },
-      { num: 2, name: "Leg Extension", reps: "3 × 10-12", notes: "Pad just above ankles. Pause briefly at top. Smooth, not jerky.", svg: SVG.legExt },
-      { num: 3, name: "Seated Leg Curl", reps: "3 × 10-12", notes: "If unavailable: Cable Pull-Through (low pulley, between legs).", svg: SVG.legCurl },
-      { num: 4, name: "Hip Abduction", reps: "3 × 12-15", notes: "Pads on outside of knees, push outward. Outer thigh / glute.", svg: SVG.hipAbduction },
-      { num: 5, name: "Hip Adduction", reps: "3 × 12-15", notes: "Pads on inside of knees, squeeze together. Inner thigh.", svg: SVG.hipAdduction }
+      { id: "tue_legpress", num: 1, name: "Leg Press", reps: "4 × 8-10", notes: "Feet shoulder-width, mid-foot on platform. Lower until knees are at 90°.", svg: SVG.legPress },
+      { id: "tue_legext", num: 2, name: "Leg Extension", reps: "3 × 10-12", notes: "Pause 1 sec at the top with quads squeezed. Lower under control, no slamming.", svg: SVG.legExt },
+      { id: "tue_legcurl", num: 3, name: "Seated Leg Curl", reps: "3 × 10-12", notes: "If unavailable: Cable Pull-Through. Squeeze hamstrings at the bottom of the curl.", svg: SVG.legCurl },
+      { id: "tue_hipab", num: 4, name: "Hip Abduction", reps: "3 × 12-15", notes: "Push knees outward against the pads. Pause briefly at the widest point.", svg: SVG.hipAbduction },
+      { id: "tue_hipad", num: 5, name: "Hip Adduction", reps: "3 × 12-15", notes: "Squeeze knees together slowly — fight the resistance on the way out too.", svg: SVG.hipAdduction }
     ],
-    cardio: { name: "Stationary bike", reps: "10 min", notes: "Moderate effort.", svg: SVG.bike }
+    cardio: { id: "tue_cardio", name: "Stationary bike", reps: "10 min", notes: "Moderate resistance, steady cadence around 80-90 RPM.", svg: SVG.bike },
+    home: {
+      subtitle: "Abs day — keep it short and controlled. Quality over reps.",
+      exercises: [
+        { id: "tue_home1", name: "Dead bug", reps: "3 × 20 sec", notes: "Lying down, opposite arm and leg extending. Lower back stays pressed to the floor.", svg: SVG.deadbug },
+        { id: "tue_home2", name: "Hollow body hold", reps: "3 × 20 sec", notes: "Arms and legs raised, lower back glued to floor. Shake is fine, lift is not.", svg: SVG.hollowHold }
+      ]
+    }
   },
-  { label: "Wed", session: "Swim — Active recovery", type: "swim" },
+  { label: "Wed", session: "Swim — Active recovery", type: "swim",
+    home: {
+      subtitle: "Easy mobility — undoes desk posture, helps tomorrow's pull day.",
+      exercises: [
+        { id: "wed_home1", name: "Full body stretch routine", reps: "5 min", notes: "Hip flexor stretch each side, hamstring stretch, doorway chest stretch, neck rolls.", svg: SVG.stretch }
+      ]
+    }
+  },
   { label: "Thu", session: "Upper B — Pull focus", type: "workout",
     exercises: [
-      { num: 1, name: "Seated Cable Row", reps: "4 × 8-10", notes: "Chest up, pull handle to lower ribs. Squeeze shoulder blades, don't shrug.", svg: SVG.seatedRow },
-      { num: 2, name: "Assisted Pull-up", reps: "3 × 5", notes: "First time: 80-90% bodyweight assistance. Higher number = more help.", svg: SVG.assistedPullup },
-      { num: 3, name: "Lat Pulldown — Close Grip", reps: "3 × 10-12", notes: "V-handle attachment. Pull to upper chest.", svg: SVG.latPulldown },
-      { num: 4, name: "Reverse Pec Deck (Rear Delt)", reps: "3 × 12-15", notes: "Sit facing backward, pull arms back/out. Or: cable face pulls.", svg: SVG.reverseFly },
-      { num: 5, name: "Cable Bicep Curl", reps: "3 × 10-12", notes: "Low pulley, single or both arms. Elbows pinned, no swinging.", svg: SVG.bicepCurl }
+      { id: "thu_row", num: 1, name: "Seated Cable Row", reps: "4 × 8-10", notes: "Chest up, pull handle to lower ribs. Squeeze shoulder blades — don't shrug.", svg: SVG.seatedRow },
+      { id: "thu_pullup", num: 2, name: "Assisted Pull-up", reps: "3 × 5", notes: "Start at 80-90% assistance. Pull elbows down and back, chin clears the bar.", svg: SVG.assistedPullup },
+      { id: "thu_lat", num: 3, name: "Lat Pulldown — Close Grip", reps: "3 × 10-12", notes: "V-handle attachment. Lean back ~10°, pull to upper chest. Feel the lats, not biceps.", svg: SVG.latPulldown },
+      { id: "thu_reardelt", num: 4, name: "Reverse Pec Deck (Rear Delt)", reps: "3 × 12-15", notes: "Sit facing backward. Pull arms back/out — focus on squeezing between the shoulder blades.", svg: SVG.reverseFly },
+      { id: "thu_bicep", num: 5, name: "Cable Bicep Curl", reps: "3 × 10-12", notes: "Elbows pinned to your sides — no swinging at the hips. Full range, no half reps.", svg: SVG.bicepCurl }
     ],
-    cardio: { name: "Elliptical", reps: "10 min", notes: "Moderate effort.", svg: SVG.elliptical }
+    cardio: { id: "thu_cardio", name: "Elliptical", reps: "10 min", notes: "Use the arm handles too — engages upper body, slightly higher heart rate.", svg: SVG.elliptical },
+    home: {
+      subtitle: "Pull day hit the back hard — small additions for arms.",
+      exercises: [
+        { id: "thu_home1", name: "Overhead tricep extension (one 5kg DB)", reps: "3 × 12", notes: "Both hands holding one DB above head. Lower behind head, extend back up.", svg: SVG.overheadTricep },
+        { id: "thu_home2", name: "Hammer curls (5kg DBs)", reps: "3 × 12", notes: "Palms facing each other throughout. Slow lowering — count 2 seconds down.", svg: SVG.hammerCurl }
+      ]
+    }
   },
   { label: "Fri", session: "Lower B — Posterior chain", type: "workout",
     exercises: [
-      { num: 1, name: "Hip Thrust Machine", reps: "4 × 8-10", notes: "If unavailable: Cable Pull-Through, hinge at hips, drive forward.", svg: SVG.hipThrust },
-      { num: 2, name: "Leg Press — High & Wide", reps: "3 × 10-12", notes: "Feet placed higher and wider. Targets glutes/hamstrings more than quads.", svg: SVG.legPress },
-      { num: 3, name: "Seated Leg Curl", reps: "3 × 10-12", notes: "Same as Tuesday. Hamstring focus, squeeze at bottom.", svg: SVG.legCurl },
-      { num: 4, name: "Hip Abduction", reps: "3 × 15", notes: "Lean slightly forward in the seat for more glute emphasis.", svg: SVG.hipAbduction },
-      { num: 5, name: "Cable Glute Kickback", reps: "3 × 12 per leg", notes: "Low pulley, ankle strap. Kick leg back behind you.", svg: SVG.glutekick }
+      { id: "fri_hipthrust", num: 1, name: "Hip Thrust Machine", reps: "4 × 8-10", notes: "If unavailable: Cable Pull-Through. Drive hips straight up, squeeze glutes hard at top.", svg: SVG.hipThrust },
+      { id: "fri_legpress", num: 2, name: "Leg Press — High & Wide", reps: "3 × 10-12", notes: "Feet placed higher and wider on platform. Push through heels — targets glutes.", svg: SVG.legPress },
+      { id: "fri_legcurl", num: 3, name: "Seated Leg Curl", reps: "3 × 10-12", notes: "Same as Tuesday. Pause at the bottom — feel hamstrings working, not just moving.", svg: SVG.legCurl },
+      { id: "fri_hipab", num: 4, name: "Hip Abduction", reps: "3 × 15", notes: "Lean slightly forward in the seat — shifts emphasis to upper glutes.", svg: SVG.hipAbduction },
+      { id: "fri_lunge", num: 5, name: "Smith Machine Reverse Lunge", reps: "3 × 10 per leg", notes: "Step back into a long lunge, drop back knee toward floor. Push through front heel.", svg: SVG.smithLunge }
     ],
-    cardio: { name: "Incline treadmill walk", reps: "10 min", notes: "12% incline, 4.5 km/h. No running.", svg: SVG.treadmill }
+    cardio: { id: "fri_cardio", name: "Incline treadmill walk", reps: "10 min", notes: "12% incline, 4.5 km/h. Don't hold the rails — let your legs do the work.", svg: SVG.treadmill },
+    home: {
+      subtitle: "Abs day again — different exercises from Tuesday for variety.",
+      exercises: [
+        { id: "fri_home1", name: "Side plank", reps: "3 × 20 sec each side", notes: "Body in a straight line, hips lifted. Don't let them sag toward the floor.", svg: SVG.plank },
+        { id: "fri_home2", name: "Lying leg raises", reps: "3 × 10", notes: "Lower back stays on floor — don't arch. Lower legs slowly, raise smoothly.", svg: SVG.legRaise }
+      ]
+    }
   },
-  { label: "Sat", session: "Optional swim or rest", type: "optional" },
+  { label: "Sat", session: "Optional swim or rest", type: "optional",
+    home: {
+      subtitle: "Whatever fits your day.",
+      exercises: [
+        { id: "sat_home1", name: "30+ minute walk", reps: "Anywhere", notes: "Outside if weather is fine, anywhere if not. Steps count toward weekly target.", svg: SVG.walk }
+      ]
+    }
+  },
   { label: "Sun", session: "Rest", type: "rest" }
 ];
 
@@ -482,25 +291,28 @@ const titleEl = document.getElementById("day-title");
 const sessionEl = document.getElementById("session-label");
 const contentEl = document.getElementById("day-content");
 
-function exerciseCard(ex) {
-  return `<div class="exercise-card">
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+function exerciseCard(ex, isHome, isCardio) {
+  const cls = isHome ? "exercise-card home" : "exercise-card";
+  let numLabel = "";
+  if (isCardio) numLabel = `<div class="exercise-num">Cardio finisher</div>`;
+  else if (!isHome && ex.num) numLabel = `<div class="exercise-num">Exercise ${ex.num}</div>`;
+  const existingWeight = WEIGHTS[ex.id] || '';
+  const trackerLabel = isHome || isCardio ? 'Last' : 'Last weight';
+  const placeholder = isHome ? 'e.g. 3×20s' : (isCardio ? 'e.g. 10 min level 8' : 'e.g. 40kg × 10');
+  return `<div class="${cls}">
     <div class="exercise-svg">${ex.svg}</div>
     <div class="exercise-content">
-      <div class="exercise-num">Exercise ${ex.num}</div>
-      <div class="exercise-name">${ex.name}</div>
-      <span class="exercise-reps">${ex.reps}</span>
-      <p class="exercise-notes">${ex.notes}</p>
-    </div>
-  </div>`;
-}
-function cardioCard(c) {
-  return `<div class="exercise-card">
-    <div class="exercise-svg">${c.svg}</div>
-    <div class="exercise-content">
-      <div class="exercise-num">Cardio finisher</div>
-      <div class="exercise-name">${c.name}</div>
-      <span class="exercise-reps">${c.reps}</span>
-      <p class="exercise-notes">${c.notes}</p>
+      ${numLabel}
+      <div class="exercise-name">${escapeHtml(ex.name)}</div>
+      <span class="exercise-reps">${escapeHtml(ex.reps)}</span>
+      <p class="exercise-notes">${escapeHtml(ex.notes)}</p>
+      <div class="weight-tracker">
+        <span class="weight-tracker-label">${trackerLabel}:</span>
+        <input class="weight-input" type="text" placeholder="${placeholder}" value="${escapeHtml(existingWeight)}" data-id="${ex.id}" />
+        <span class="weight-saved" data-saved="${ex.id}">saved</span>
+      </div>
     </div>
   </div>`;
 }
@@ -515,50 +327,67 @@ function render() {
 
   let html = "";
   if (d.type === "workout") {
-    d.exercises.forEach(ex => { html += exerciseCard(ex); });
-    if (d.cardio) html += cardioCard(d.cardio);
+    html += `<div class="section-divider"><span class="section-divider-label">Gym</span><span class="section-divider-line"></span></div>`;
+    d.exercises.forEach(ex => { html += exerciseCard(ex, false, false); });
+    if (d.cardio) html += exerciseCard(d.cardio, false, true);
   } else if (d.type === "swim") {
-    html = `<div class="swim-block">
+    html += `<div class="swim-block">
       <div class="swim-block-svg">${SVG.swim}</div>
       <div class="swim-block-content">
         <h3 class="swim-block-title">Session</h3>
         <p class="swim-block-body">10 laps front crawl at your usual pace. Use elementary backstroke ("frog drift") for recovery between any laps that feel hard.</p>
       </div>
     </div>
-    <div class="swim-block">
-      <div class="swim-block-content">
-        <h3 class="swim-block-title">Time in water</h3>
-        <p class="swim-block-body">25-30 min total.</p>
-      </div>
-    </div>
-    <div class="swim-block">
-      <div class="swim-block-content">
-        <h3 class="swim-block-title">Goal</h3>
-        <p class="swim-block-body">Active recovery + cardio. Sustained, easy effort. Should feel refreshing, not exhausting. Not trying to fix technique today.</p>
-      </div>
-    </div>`;
+    <div class="swim-block"><div class="swim-block-content">
+      <h3 class="swim-block-title">Time in water</h3>
+      <p class="swim-block-body">25-30 min total.</p>
+    </div></div>
+    <div class="swim-block"><div class="swim-block-content">
+      <h3 class="swim-block-title">Goal</h3>
+      <p class="swim-block-body">Active recovery + cardio. Sustained, easy effort. Should feel refreshing, not exhausting.</p>
+    </div></div>`;
   } else if (d.type === "optional") {
-    html = `<div class="swim-block">
-      <div class="swim-block-content">
-        <h3 class="swim-block-title">Listen to your body</h3>
-        <p class="swim-block-body">If you feel good and want to move — swim, same as Wednesday (10 laps easy pace).</p>
-      </div>
-    </div>
-    <div class="swim-block">
-      <div class="swim-block-content">
-        <h3 class="swim-block-title">If you feel tired</h3>
-        <p class="swim-block-body">Take it. Saturday is a flex day. A 45-60 min walk anywhere also counts.</p>
-      </div>
-    </div>`;
+    html += `<div class="swim-block"><div class="swim-block-content">
+      <h3 class="swim-block-title">Listen to your body</h3>
+      <p class="swim-block-body">If you feel good and want to move — swim, same as Wednesday (10 laps easy pace).</p>
+    </div></div>
+    <div class="swim-block"><div class="swim-block-content">
+      <h3 class="swim-block-title">If you feel tired</h3>
+      <p class="swim-block-body">Take it. Saturday is a flex day. A 45-60 min walk anywhere also counts.</p>
+    </div></div>`;
   } else if (d.type === "rest") {
-    html = `<div class="rest-day">
+    html += `<div class="rest-day">
       <div class="rest-icon">🌙</div>
       <h2 class="rest-title">Rest day</h2>
       <p class="rest-quote">And on the seventh day God ended his work which he had made; and he rested.</p>
       <p class="rest-attr">— Genesis 2:2</p>
     </div>`;
   }
+
+  if (d.home) {
+    html += `<div class="section-divider">
+      <span class="section-divider-label home-tag">Home / Desk · if you can</span>
+      <span class="section-divider-line"></span>
+    </div>`;
+    if (d.home.subtitle) html += `<p class="home-subtitle">${escapeHtml(d.home.subtitle)}</p>`;
+    d.home.exercises.forEach(ex => { html += exerciseCard(ex, true, false); });
+  }
+
   contentEl.innerHTML = html;
+
+  document.querySelectorAll('.weight-input').forEach(input => {
+    let saveTimer;
+    input.addEventListener('input', (e) => {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        const id = e.target.dataset.id;
+        saveWeight(id, e.target.value);
+        WEIGHTS[id] = e.target.value;
+        const savedEl = document.querySelector(`[data-saved="${id}"]`);
+        if (savedEl) { savedEl.classList.add('visible'); setTimeout(() => savedEl.classList.remove('visible'), 1200); }
+      }, 400);
+    });
+  });
 }
 
 document.getElementById("info-btn").onclick = () => {
